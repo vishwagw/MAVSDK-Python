@@ -1,5 +1,6 @@
+{% import "types.j2" as t %}
 
-async def {{ name.lower_snake_case }}(self{% for param in params %}, {{ param.name.lower_snake_case }}{% endfor %}):
+async def {{ name.lower_snake_case }}(self{% for param in params %}, {{ param.name.lower_snake_case }}: {{ t.pytype(param.type_info) }}{% endfor %}) -> None:
     """
  {{ indent(method_description, 1) }}
 
